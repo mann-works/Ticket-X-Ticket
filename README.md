@@ -22,8 +22,7 @@ Developed for **learning purposes** using Laravel, DaisyUI, and Midtrans as the 
 
 | Manage Event |
 | ------------- |
-| <img width="1405" height="392" alt="Screenshot 2026-08-06 215045" src="https://github.com/user-attachments/assets/7adefc58-8c50-4329-9659-4af08f93b82e" />
-|
+| <img width="1405" height="392" alt="Screenshot 2026-08-06 215045" src="https://github.com/user-attachments/assets/7adefc58-8c50-4329-9659-4af08f93b82e" /> |
 
 
 ## Features
