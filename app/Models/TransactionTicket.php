@@ -14,6 +14,7 @@ class TransactionTicket extends Model
         'quantity',
         'transaction_id',
         'ticket_id',
+        'status',
     ];
     protected $with = ['ticket', 'transaction'];
 

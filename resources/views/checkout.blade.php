@@ -22,9 +22,9 @@
                                         {{ $tickets->first()->ticket->events->name }}</h5>
                                 </a>
                                 <p class="text-sm ">
-                                    {{ \Carbon\Carbon::parse($tickets->first()->ticket->start_date)->format('d M') }}
+                                    {{ \Carbon\Carbon::parse($tickets->first()->ticket->events->start_date)->format('d M') }}
                                     -
-                                    {{ \Carbon\Carbon::parse($tickets->first()->ticket->end_date)->format('d M Y') }}
+                                    {{ \Carbon\Carbon::parse($tickets->first()->ticket->events->end_date)->format('d M Y') }}
                                 </p>
                                 <p class="text-sm ">
                                     {{ $tickets->first()->ticket->events->start_time }} -
@@ -92,7 +92,12 @@
                             </div>
                             <div class="flex justify-between">
                                 <strong>Status:</strong>
-                                <p> {{ $transaction->status }}</p>
+                                @php
+                                    $checkoutStatus = is_object($transaction->status) && property_exists($transaction->status, 'value')
+                                        ? $transaction->status->value
+                                        : (string) $transaction->status;
+                                @endphp
+                                <p>{{ ucfirst($checkoutStatus) }}</p>
                             </div>
                             <div class="flex justify-between">
                                 <strong>Harga Total:</strong>

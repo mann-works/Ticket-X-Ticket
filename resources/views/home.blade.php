@@ -1,14 +1,14 @@
-    <x-main-layout>
+<x-main-layout>
 
         <div class="carousel w-full">
             @foreach ($ads as $index => $advertise)
                 <div id="{{ $advertise->name }}" class="carousel-item relative w-full">
-                    <img src="{{ asset('/storage/' . $advertise->image) }}" class="max-h-72 size-full object-cover " />
+                    <img src="{{ asset('/storage/' . $advertise->image) }}" alt="{{ $advertise->name }} advertisement" class="max-h-72 size-full object-cover" />
                     <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
                         <a href="{{ $index === 0 ? '#' . $ads->last()->name : '#' . $ads[$index - 1]->name }}"
-                            class="btn btn-circle">❮</a>
+                            class="btn btn-circle" aria-label="Previous advertisement">❮</a>
                         <a href="{{ $index === $ads->count() - 1 ? '#' . $ads[0]->name : '#' . $ads[$index + 1]->name }}"
-                            class="btn btn-circle">❯</a>
+                            class="btn btn-circle" aria-label="Next advertisement">❯</a>
                     </div>
                 </div>
             @endforeach

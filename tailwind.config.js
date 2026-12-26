@@ -8,9 +8,6 @@ export default {
         "./storage/framework/views/*.php",
         "./resources/views/**/*.blade.php",
     ],
-    daisyui: {
-        themes: ["dim", "emerald"],
-    },
     theme: {
         extend: {
             fontFamily: {
@@ -18,5 +15,5 @@ export default {
             },
         },
     },
-    plugins: [forms, require("daisyui")],
+    plugins: [forms],
 };

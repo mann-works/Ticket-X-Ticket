@@ -13,7 +13,10 @@ class TicketController extends Controller
 {
     public function index()
     {
-        $transactions = Transaction::where('user_id', Auth::user()->id)->with('tickets')->get();
+        $transactions = Transaction::where('user_id', Auth::id())
+            ->with(['tickets.events'])
+            ->latest()
+            ->get();
         return view('myTicket', compact('transactions'));
     }
 }

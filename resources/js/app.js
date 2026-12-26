@@ -4,23 +4,58 @@ import Alpine from "alpinejs";
 
 window.Alpine = Alpine;
 
-document.addEventListener('DOMContentLoaded', () => {
-    const themeSwitcher = document.getElementById('themeSwitcher');
+const allowedThemes = ["light", "dark", "cupcake", "dracula", "emerald", "dim"];
 
-    if (!themeSwitcher) return;
+function applyTheme(theme) {
+    const nextTheme = allowedThemes.includes(theme) ? theme : "light";
 
-    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    document.documentElement.style.colorScheme =
+        nextTheme === "dark" || nextTheme === "dracula" || nextTheme === "dim" ? "dark" : "light";
 
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    themeSwitcher.value = savedTheme;
+    try {
+        localStorage.setItem("theme", nextTheme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved.", error);
+    }
 
-    themeSwitcher.addEventListener('change', (event) => {
-        const theme = event.target.value;
-
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
+    document.querySelectorAll("[data-theme-switcher]").forEach((switcher) => {
+        switcher.value = nextTheme;
     });
+
+    window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: nextTheme } }));
+}
+
+let savedTheme = "light";
+
+try {
+    savedTheme = localStorage.getItem("theme") || "light";
+} catch (error) {
+    console.warn("Theme preference could not be loaded.", error);
+}
+
+applyTheme(savedTheme);
+
+function synchronizeThemeSwitchers() {
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+
+    document.querySelectorAll("[data-theme-switcher]").forEach((switcher) => {
+        switcher.value = currentTheme;
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", synchronizeThemeSwitchers);
+} else {
+    synchronizeThemeSwitchers();
+}
+
+document.addEventListener("change", (event) => {
+    if (event.target.matches("[data-theme-switcher]")) {
+        applyTheme(event.target.value);
+    }
 });
+
 Alpine.start();
 
 // document.addEventListener("alpine:init", () => {

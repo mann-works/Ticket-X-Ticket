@@ -24,17 +24,15 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-        Category::create([
-            'name' => 'games and esport',
-            'slug' => 'games-and-esport',
-            'image' => 'games.png',
-        ]);
+        Category::updateOrCreate(
+            ['slug' => 'games-and-esport'],
+            ['name' => 'games and esport', 'image' => 'games.png']
+        );
 
-        Category::create([
-            'name' => 'music festifal',
-            'slug' => 'music-festival',
-            'image' => 'musicfes.png',
-        ]);
+        Category::updateOrCreate(
+            ['slug' => 'music-festival'],
+            ['name' => 'music festival', 'image' => 'musicfes.png']
+        );
 
         // $event = Event::create([
         //     'name' => 'Sample Event',
@@ -60,7 +58,10 @@ class DatabaseSeeder extends Seeder
         //     'status' => 'active',
         //     'event_id' => $event->id, // Update this with a valid event ID
         // ]);
-        $this->call(RoleAndPermissionSeeder::class, EventAndTicketSeeder::class);
+        $this->call([
+            RoleAndPermissionSeeder::class,
+            EventAndTicketSeeder::class,
+        ]);
         // DB::table('ticket_user')->insert([
         //     [
         //         'ticket_code' => 'TICKETCODE123',

@@ -48,6 +48,7 @@
                 <!-- Theme Switcher -->
                 <select
                     id="themeSwitcher"
+                    data-theme-switcher
                     class="select select-bordered select-sm bg-base-100 text-base-content"
                     aria-label="Select theme">
 
@@ -55,8 +56,28 @@
                     <option value="dark">🌙 Dark</option>
                     <option value="cupcake">🧁 Cupcake</option>
                     <option value="dracula">🧛 Dracula</option>
+                    <option value="emerald">💎 Emerald</option>
+                    <option value="dim">🌑 Dim</option>
 
                 </select>
+
+                <div class="dropdown dropdown-end">
+                    <button type="button" tabindex="0" class="btn btn-ghost btn-circle" aria-label="Open help">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8.228 9a3 3 0 115.657 1.3c-.49 1.1-1.885 1.7-2.385 2.7M12 17h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </button>
+                    <div tabindex="0" class="dropdown-content menu bg-base-100 text-base-content rounded-box z-50 mt-3 w-72 p-3 shadow-lg border border-base-300">
+                        <h3 class="font-bold px-2 py-1">Need help?</h3>
+                        <p class="text-sm opacity-70 px-2 pb-2">Choose an event, select tickets, and complete checkout securely.</p>
+                        <ul class="menu p-0">
+                            <li><a href="{{ route('explore') }}">Explore events</a></li>
+                            <li><a href="{{ route('tickets.index') }}">View my tickets</a></li>
+                            <li><a href="{{ route('profile.edit') }}">Manage my profile</a></li>
+                        </ul>
+                    </div>
+                </div>
 
                 <!-- Settings Dropdown -->
                 <x-dropdown align="right" width="48">
@@ -170,12 +191,15 @@
             </label>
 
             <select id="mobileThemeSwitcher"
+                data-theme-switcher
                 class="select select-bordered select-sm w-full bg-base-100 text-base-content">
 
                 <option value="light">☀️ Light</option>
                 <option value="dark">🌙 Dark</option>
                 <option value="cupcake">🧁 Cupcake</option>
                 <option value="dracula">🧛 Dracula</option>
+                <option value="emerald">💎 Emerald</option>
+                <option value="dim">🌑 Dim</option>
 
             </select>
 

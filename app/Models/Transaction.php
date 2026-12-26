@@ -16,7 +16,7 @@ class Transaction extends Model
         'status',
         'snap_token',
     ];
-    protected $with = ['tickets', 'events'];
+    protected $with = ['tickets'];
 
     protected function casts(): array
     {
@@ -30,8 +30,8 @@ class Transaction extends Model
             ->withPivot('quantity', 'price', 'ticket_code', 'status')
             ->withTimestamps();
     }
-    public function events()
+    public function user()
     {
-        return $this->belongsTo(Event::class, 'event_id');
+        return $this->belongsTo(User::class);
     }
 }

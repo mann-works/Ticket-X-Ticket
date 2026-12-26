@@ -76,27 +76,22 @@
                                             </p>
                                         </div>
                                         <div>
-                                            <p class=" text-xl  font=medium ">
-                                                status {{ $ticket->status }}
-
-                                            </p>
-
                                             @php
-                                                $isPendingDisplayed = false; // Initialize a flag
+                                                $transactionStatus = is_object($ticket->status) && property_exists($ticket->status, 'value')
+                                                    ? $ticket->status->value
+                                                    : (string) $ticket->status;
                                             @endphp
 
+                                            <p class="text-xl font-medium">
+                                                Status: {{ ucfirst($transactionStatus) }}
+                                            </p>
 
-                                            @foreach ($ticket->status as $status)
-                                                @if ($status == 'pending' && !$isPendingDisplayed)
-                                                    <a class="btn btn-primary w-full"
-                                                        href="{{ route('checkout', $ticket->id) }}">
-                                                        Bayar Ticket
-                                                    </a>
-                                                    @php
-                                                        $isPendingDisplayed = true; // Set the flag to true after displaying
-                                                    @endphp
-                                                @endif
-                                            @endforeach
+                                            @if ($transactionStatus === 'pending')
+                                                <a class="btn btn-primary w-full"
+                                                    href="{{ route('checkout', $ticket->id) }}">
+                                                    Bayar Ticket
+                                                </a>
+                                            @endif
                                         </div>
                                     </div>
 
