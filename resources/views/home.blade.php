@@ -86,8 +86,7 @@
                             <div x-ref="item"
                                 class="flex items-center justify-center flex-shrink-0 w-full py-2 space-x-2 container-block-02">
                                 <div>Ticket X Ticket</div>
-                                <div class="hidden sm:inline two">Created By</div>
-                                <div class="hidden lg:inline three">Group 4</div>
+                              
                             </div>
                         </div>
                     </div>
@@ -106,8 +105,6 @@
                                 class="flex items-center justify-center flex-shrink-0 w-full py-2 space-x-2 container-block-02">
                                 <div> <span class="hidden sm:inline">TICKET X TICKET</span>
                                 </div>
-                                <div class="hidden sm:inline two">dibuat oleh</div>
-                                <div class="hidden lg:inline three">kelompok 4</div>
                             </div>
                         </div>
                     </div>

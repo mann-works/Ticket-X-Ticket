@@ -4,6 +4,23 @@ import Alpine from "alpinejs";
 
 window.Alpine = Alpine;
 
+document.addEventListener('DOMContentLoaded', () => {
+    const themeSwitcher = document.getElementById('themeSwitcher');
+
+    if (!themeSwitcher) return;
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeSwitcher.value = savedTheme;
+
+    themeSwitcher.addEventListener('change', (event) => {
+        const theme = event.target.value;
+
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+    });
+});
 Alpine.start();
 
 // document.addEventListener("alpine:init", () => {
